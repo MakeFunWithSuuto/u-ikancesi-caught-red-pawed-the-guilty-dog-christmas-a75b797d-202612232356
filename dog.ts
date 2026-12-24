@@ -95,12 +95,6 @@ export function drawFace(c: Canvas): void {
   c.fill(ellipse(665, 302, 5, 9, 0.4), '#ffffff');
 }
 
-// A whole cranberry, so that red reads as sauce and not as anything grimmer.
-function cranberry(c: Canvas, x: number, y: number, r: number): void {
-  c.shape(ellipse(x, y, r, r * 0.95), radial(x - r * 0.35, y - r * 0.35, r * 1.5, r * 1.5, [[0, '#ff6478'], [1, '#8e0a2c']]), 3.5, '#4a0418');
-  c.fill(ellipse(x - r * 0.35, y - r * 0.35, r * 0.24, r * 0.24), '#ffe0e4');
-}
-
 // A leg of the roast: meat thick at the hip, bone and paper frill pointing along `angle`.
 function drumstick(c: Canvas, hip: Pt, angle: number, size: number): void {
   const at = (u: number, v: number): Pt => [hip[0] + size * (u * Math.cos(angle) - v * Math.sin(angle)), hip[1] + size * (u * Math.sin(angle) + v * Math.cos(angle))];
@@ -140,7 +134,6 @@ export function drawTurkey(c: Canvas): void {
   for (const [x, y, r] of [[470, 620, 4.5], [534, 644, 5.5], [566, 588, 4], [430, 646, 3.5], [620, 650, 4], [502, 596, 3], [590, 620, 3.5]]) {
     c.fill(ellipse(x, y, r, r), solid('#4a1402', 0.75));
   }
-
   drumstick(c, [358, 548], 3.58, 1.22);
   drumstick(c, [350, 634], 3.02, 1.2);
 }
@@ -148,7 +141,9 @@ export function drawTurkey(c: Canvas): void {
 export function drawMuzzle(c: Canvas): void {
   // two fat upper lips clamped over the top of the turkey, one little tooth sunk in on each side
   for (const x of [424, 576]) {
-    c.shape(smooth([[x - 9, 534], [x + 9, 534], [x + 9, 534], [x + 3, 558], [x - 3, 558], [x - 9, 534], [x - 9, 534]]), '#ffffff', 3.5);
+    // the dent the tooth makes in the crust
+    c.fill(ellipse(x, 561, 26, 11), solid('#3a0e00', 0.75), { blur: 4 });
+    c.shape(smooth([[x - 12, 532], [x + 12, 532], [x + 12, 532], [x + 4, 563], [x - 4, 563], [x - 12, 532], [x - 12, 532]]), '#ffffff', 4);
   }
   const lip: Pt[] = [[500, 432], [444, 420], [382, 438], [338, 484], [346, 530], [390, 548], [444, 535], [488, 512], [502, 492]];
   for (const points of [lip, mirror(lip)]) {
@@ -161,9 +156,8 @@ export function drawMuzzle(c: Canvas): void {
     c.fill(ellipse(x, y, 4, 4), '#8a5a34');
     c.fill(ellipse(1000 - x, y, 4, 4), '#8a5a34');
   }
-  // cranberry sauce smeared across the lip, one berry still stuck in it
-  c.fill(smooth([[598, 480], [632, 470], [662, 488], [650, 512], [622, 506], [612, 528], [602, 508], [584, 500]]), solid('#b8124a', 0.9));
-  cranberry(c, 630, 488, 14);
+  // cranberry sauce smeared across the lip
+  c.fill(smooth([[598, 480], [632, 470], [662, 488], [650, 512], [622, 506], [612, 528], [602, 508], [584, 500]]), solid('#b50e30', 0.9));
 
   c.fill(ellipse(500, 452, 50, 18), solid('#8a5a34', 0.45), { blur: 9 });
   const nose = smooth([[446, 406], [468, 384], [500, 380], [532, 384], [554, 406], [536, 440], [500, 460], [464, 440]]);
@@ -196,12 +190,11 @@ export function drawPaws(c: Canvas): void {
     c.fill(ellipse(x, 800, 82, 30), solid('#3a1a08', 0.35), { blur: 12 });
     const arm = smooth(points);
     const paw = c.shape(arm, linear(0, 640, 0, 810, [[0, TAN], [0.45, '#f1c99a'], [1, CREAM]]), 7);
+    // dipped in the sauce dish: a wet, uneven tide line
     const stain = smooth([[x - 80, 744], [x - 46, 758], [x - 30, 736], [x - 6, 752], [x + 14, 728], [x + 34, 756], [x + 58, 742], [x + 80, 760],
       [x + 80, 830], [x - 80, 830]]);
-    c.fill(stain, linear(0, 730, 0, 815, [[0, '#c4174e'], [1, '#7c0a32']]), { clip: paw });
-    c.fill(ellipse(x - 22, 776, 22, 8, -0.3), solid('#ff8ab0', 0.75), { clip: paw, blur: 4 });
-    cranberry(c, x + 22, 770, 13);
-    cranberry(c, x - 30, 794, 10);
+    c.fill(stain, linear(0, 730, 0, 815, [[0, '#cf1634'], [1, '#860a20']]), { clip: paw });
+    c.fill(ellipse(x - 22, 776, 22, 8, -0.3), solid('#ff8a99', 0.8), { clip: paw, blur: 4 });
     for (const dx of [-24, 6, 34]) {
       c.stroke(smooth([[x + dx - 4, 814], [x + dx - 8, 796], [x + dx - 3, 782]], false), (t) => 7 - 4 * t, INK);
     }

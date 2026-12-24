@@ -77,12 +77,6 @@ export class Path {
     return this;
   }
 
-  quadTo(x1: number, y1: number, x: number, y: number): this {
-    const [x0, y0] = this.cur[this.cur.length - 1];
-    return this.cubicTo(x0 + (x1 - x0) * 2 / 3, y0 + (y1 - y0) * 2 / 3,
-      x + (x1 - x) * 2 / 3, y + (y1 - y) * 2 / 3, x, y);
-  }
-
   add(other: Path): this {
     this.parts.push(...other.parts);
     return this;

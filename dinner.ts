@@ -127,7 +127,7 @@ export function drawBrokenPlate(c: Canvas): void {
 
 // Peas and cranberries everywhere: the fight the turkey lost.
 export function drawDebris(c: Canvas): void {
-  const berries: [number, number][] = [[24, 772], [58, 790], [396, 978], [428, 1004], [590, 992], [996, 884]];
+  const berries: [number, number][] = [[40, 780], [396, 978], [590, 992], [996, 884]];
   for (const [x, y] of berries) {
     c.fill(ellipse(x + 3, y + 6, 13, 7), solid('#3a2410', 0.3), { blur: 3 });
     c.shape(ellipse(x, y, 12, 11), radial(x - 4, y - 4, 17, 17, [[0, '#ff5a6e'], [1, '#8e0a22']]), 3.5, '#4a0414');
