@@ -28,20 +28,18 @@ export function drawPlatter(c: Canvas): void {
   c.fill(ellipse(504, 902, 214, 70), solid('#3a2410', 0.4), { blur: 16 });
   c.shape(ellipse(500, 886, 212, 70), linear(290, 830, 710, 950, [[0, '#ffffff'], [0.35, '#b9c4cf'], [0.6, '#e9eef3'], [1, '#7d8a98']]), 7);
   const dish = c.shape(ellipse(500, 888, 164, 48), linear(0, 842, 0, 936, [[0, '#8e9ba8'], [1, '#e3e9ef']]), 4, '#5d6873');
-  c.fill(smooth([[372, 878], [420, 862], [470, 884], [520, 866], [590, 874], [628, 898], [560, 912], [506, 900], [448, 920], [392, 904]]),
-    solid('#8a4a10', 0.6), { clip: dish, blur: 2 });
-  for (const [x, y, r] of [[352, 884, 8], [604, 920, 6], [486, 930, 5], [640, 870, 5]]) c.fill(ellipse(x, y, r * 1.6, r), solid('#8a4a10', 0.6), { clip: dish });
-
-  // one picked-clean bone
-  const shaft = poly([[520, 902], [606, 874]]);
-  c.stroke(shaft, 24, INK);
-  for (const [x, y] of [[512, 894], [520, 914], [608, 864], [618, 882]]) c.shape(ellipse(x, y, 13, 13), '#fff3da', 5);
-  c.stroke(shaft, 14, '#fff3da');
+  // grease where the bird sat, smeared as it was dragged off towards the dog
+  c.fill(smooth([[378, 884], [430, 866], [486, 880], [548, 858], [616, 874], [636, 900], [590, 920], [520, 910], [470, 926], [408, 914]]),
+    solid('#9a5410', 0.6), { clip: dish, blur: 2 });
+  for (const [x, width] of [[436, 14], [476, 22], [520, 12]]) {
+    c.stroke(smooth([[x + 34, 906], [x + 8, 878], [x, 836]], false), (t) => width * (1 - 0.6 * t), solid('#8a4a0c', 0.7), { blur: 1.5 });
+  }
+  for (const [x, y, r] of [[360, 892, 6], [640, 912, 6], [486, 930, 4], [638, 872, 5]]) c.fill(ellipse(x, y, r * 1.6, r), solid('#9a5410', 0.7), { clip: dish });
 
   // the lonely sprig of rosemary
-  c.stroke(smooth([[380, 908], [424, 886], [470, 878]], false), 5, '#245c2a');
+  c.stroke(smooth([[506, 906], [550, 884], [596, 876]], false), 5, '#245c2a');
   for (let i = 0; i < 7; i++) {
-    const x = 388 + i * 12, y = 904 - i * 4.4;
+    const x = 514 + i * 12, y = 902 - i * 4.4;
     c.stroke(poly([[x, y], [x + 3, y - 18]]), (t) => 7 * (1 - t) + 1, '#2f7a37');
     c.stroke(poly([[x, y], [x + 18, y + 3]]), (t) => 7 * (1 - t) + 1, '#3d8f43');
   }
@@ -84,7 +82,7 @@ export function drawSprouts(c: Canvas): void {
   c.shape(ellipse(862, 884, 108, 34), linear(0, 850, 0, 920, [[0, '#ffffff'], [1, '#c8d2dc']]), 6);
   c.stroke(ellipse(862, 882, 80, 23), 4, '#c4202f', { closed: true });
   // a neat, deliberate, untouched pyramid
-  for (const [x, y] of [[806, 868], [844, 872], [882, 872], [920, 866], [825, 836], [863, 838], [901, 836], [844, 804], [882, 804], [863, 774]]) {
+  for (const [x, y] of [[822, 868], [862, 872], [902, 868], [842, 836], [882, 836], [862, 804]]) {
     const leaf = c.shape(ellipse(x, y, 22, 21), radial(x - 7, y - 8, 34, 34, [[0, '#c9ee7a'], [0.55, '#7dbb3c'], [1, '#3f7d22']]), 4, '#1f3d10');
     c.stroke(smooth([[x - 16, y + 8], [x - 6, y - 6], [x + 4, y - 19]], false), 3, solid('#2f5e18', 0.8), { clip: leaf });
     c.stroke(smooth([[x + 18, y + 4], [x + 4, y + 2], [x - 2, y + 19]], false), 3, solid('#2f5e18', 0.8), { clip: leaf });
@@ -126,28 +124,15 @@ export function drawBrokenPlate(c: Canvas): void {
   }
 }
 
-// Potato on the wallpaper, peas and cranberries everywhere: the fight the turkey lost.
+// Peas and cranberries everywhere: the fight the turkey lost.
 export function drawDebris(c: Canvas): void {
-  const berries: [number, number][] = [[24, 772], [58, 790], [268, 790], [252, 962], [396, 978], [428, 1004], [560, 966], [590, 1000], [734, 816], [996, 884], [968, 786], [300, 758]];
+  const berries: [number, number][] = [[24, 772], [58, 790], [396, 978], [428, 1004], [590, 992], [996, 884]];
   for (const [x, y] of berries) {
     c.fill(ellipse(x + 3, y + 6, 13, 7), solid('#3a2410', 0.3), { blur: 3 });
     c.shape(ellipse(x, y, 12, 11), radial(x - 4, y - 4, 17, 17, [[0, '#ff5a6e'], [1, '#8e0a22']]), 3.5, '#4a0414');
     c.fill(ellipse(x - 4, y - 4, 3, 3), '#ffd9de');
   }
-  for (const [x, y] of [[96, 786], [280, 934], [628, 974], [652, 996], [380, 952], [742, 1004], [1000, 912], [330, 778]]) {
+  for (const [x, y] of [[96, 786], [380, 952], [628, 974], [1000, 912]]) {
     c.shape(ellipse(x, y, 9, 9), radial(x - 3, y - 3, 13, 13, [[0, '#c9ee7a'], [1, '#4d8a26']]), 3, '#1f3d10');
   }
-}
-
-export function drawWallSplats(c: Canvas): void {
-  const cranberry = smooth([[906, 90], [938, 112], [972, 96], [968, 128], [1004, 140], [968, 156], [972, 196], [956, 200], [948, 166], [916, 180], [924, 148], [890, 136], [920, 128]]);
-  for (const [x, top, length] of [[928, 180, 66], [962, 186, 104]]) {
-    c.stroke(poly([[x, top], [x, top + length]]), (t) => 12 - 4 * t, SAUCE);
-    c.fill(ellipse(x, top + length, 8, 11), SAUCE);
-  }
-  c.shape(cranberry, SAUCE, 4, '#4a0414');
-  // a scoop of mash sliding down the window, butter and all
-  const mash = smooth([[96, 404], [84, 424], [52, 420], [66, 444], [48, 472], [78, 470], [76, 500], [88, 540], [102, 540], [104, 486], [142, 494], [134, 462], [166, 440], [128, 434], [134, 404]]);
-  const m = c.shape(mash, radial(100, 438, 76, 76, [[0, '#fffbe2'], [1, '#e8d089']]), 4.5, '#8a6a20');
-  c.fill(poly([[86, 432], [112, 426], [120, 450], [94, 456]]), '#ffd23a', { clip: m });
 }

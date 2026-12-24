@@ -74,7 +74,7 @@ export function drawEars(c: Canvas): void {
 // Wide whites, irises shoved up and away from the accusing finger.
 function eye(c: Canvas, cx: number, cy: number): void {
   const white = c.shape(ellipse(cx, cy, 55, 61), radial(cx - 8, cy - 8, 70, 76, [[0, '#ffffff'], [0.7, '#fdfbf6'], [1, '#d8d4cc']]), 8);
-  const ix = cx - 20, iy = cy - 17;
+  const ix = cx - 23, iy = cy - 19;
   c.fill(ellipse(ix, iy, 32, 34), radial(ix, iy + 14, 40, 40, [[0, '#b06a24'], [0.6, '#6b3410'], [1, '#2c1204']]), { clip: white });
   c.fill(ellipse(ix, iy, 20, 22), '#140703', { clip: white });
   c.fill(ellipse(ix - 9, iy - 9, 9.5, 9.5), '#ffffff', { clip: white });
@@ -85,9 +85,9 @@ export function drawFace(c: Canvas): void {
   eye(c, 416, 334);
   eye(c, 584, 334);
 
-  // inner ends raised: the "who, me?" eyebrows
-  c.stroke(smooth([[356, 278], [398, 256], [460, 238]], false), (t) => 10 + 13 * Math.sin(t * Math.PI * 0.85 + 0.2), '#5a260c');
-  c.stroke(smooth([[540, 238], [602, 256], [644, 278]], false), (t) => 10 + 13 * Math.sin((1 - t) * Math.PI * 0.85 + 0.2), '#5a260c');
+  // one brow hitched sky-high, the other flat: the face of someone who knows nothing
+  c.stroke(smooth([[352, 262], [392, 230], [462, 232]], false), (t) => 10 + 13 * Math.sin(t * Math.PI * 0.85 + 0.2), '#5a260c');
+  c.stroke(smooth([[536, 260], [596, 264], [648, 284]], false), (t) => 10 + 13 * Math.sin((1 - t) * Math.PI * 0.85 + 0.2), '#5a260c');
 
   // sweat drop
   const drop = smooth([[674, 262], [674, 262], [695, 296], [690, 318], [673, 326], [657, 316], [653, 295]]);
@@ -95,60 +95,61 @@ export function drawFace(c: Canvas): void {
   c.fill(ellipse(665, 302, 5, 9, 0.4), '#ffffff');
 }
 
-function drumstick(c: Canvas, side: 1 | -1): void {
-  // `side` mirrors the leg about the middle of the turkey.
-  const at = (x: number, y: number): Pt => [500 + side * (x - 500), y];
-  // Coordinates are for the left leg, nudged outwards so both legs clear the ears.
-  const leg = (x: number, y: number): Pt => at(x - 34, y - 8);
-  const bone = poly([leg(268, 532), leg(222, 482)]);
-  c.stroke(bone, 34, INK);
-  for (const [x, y] of [leg(206, 486), leg(225, 464)]) c.shape(ellipse(x, y, 21, 21), '#fff3da', 6);
-  c.stroke(bone, 22, '#fff3da');
+// A leg of the roast: meat thick at the hip, bone and paper frill pointing along `angle`.
+function drumstick(c: Canvas, hip: Pt, angle: number): void {
+  const at = (u: number, v: number): Pt => [hip[0] + u * Math.cos(angle) - v * Math.sin(angle), hip[1] + u * Math.sin(angle) + v * Math.cos(angle)];
+  const bone = poly([at(104, 0), at(162, 0)]);
+  c.stroke(bone, 32, INK);
+  for (const v of [-13, 13]) c.shape(ellipse(...at(168, v), 18, 18), '#fff3da', 6);
+  c.stroke(bone, 20, '#fff3da');
 
-  const meat = smooth([leg(256, 516), leg(292, 502), leg(358, 526), leg(420, 570), leg(410, 640), leg(340, 638), leg(282, 596), leg(246, 544)]);
-  const m = c.shape(meat, radial(...leg(318, 552), 112, 100, [[0, '#f4ac4a'], [0.6, '#c56a1c'], [1, '#86380b']]), 8);
-  c.fill(ellipse(...leg(318, 540), 40, 14, side * 0.65), solid('#ffe2a6', 0.8), { clip: m, blur: 5 });
+  const meat = smooth([at(-42, 0), at(-24, 42), at(24, 50), at(78, 28), at(124, 17), at(124, -17), at(78, -28), at(24, -50), at(-24, -42)]);
+  const m = c.shape(meat, radial(...at(22, -12), 108, 96, [[0, '#ea8a28'], [0.5, '#b4490f'], [1, '#641e04']]), 8);
+  c.fill(ellipse(...at(34, -24), 40, 11, angle), solid('#ffd9a0', 0.85), { clip: m, blur: 4 });
 
   // the paper frill every cartoon roast wears
-  const frill = poly([[238, 542], [243, 527], [227, 523], [233, 508], [217, 501], [226, 489],
-    [253, 471], [260, 485], [275, 479], [277, 495], [293, 493], [290, 510], [265, 533]].map(([x, y]) => leg(x, y)));
+  const frill = poly([at(110, -30), at(124, -20), at(131, -34), at(140, -21), at(152, -33), at(154, -12),
+    at(154, 12), at(152, 33), at(140, 21), at(131, 34), at(124, 20), at(110, 30)]);
   c.shape(frill, '#ffffff', 6);
-  for (const [a, b] of [[leg(238, 524), leg(265, 509)], [leg(229, 505), leg(257, 493)], [leg(252, 532), leg(281, 506)]]) {
-    c.stroke(poly([a, b]), 3.5, '#a9b4c2');
-  }
+  for (const v of [-11, 0, 11]) c.stroke(poly([at(116, v), at(148, v * 1.6)]), 3.5, '#a9b4c2');
 }
 
 export function drawTurkey(c: Canvas): void {
-  c.fill(ellipse(500, 626, 180, 46), solid('#2a0f04', 0.5), { blur: 20 });
-  drumstick(c, 1);
-  drumstick(c, -1);
+  c.fill(ellipse(520, 630, 205, 50), solid('#2a0f04', 0.5), { blur: 20 });
 
-  const roast = smooth([[500, 478], [590, 486], [652, 525], [672, 578], [642, 632], [570, 662], [500, 668],
-    [430, 662], [358, 632], [328, 578], [348, 525], [410, 486]]);
-  const skin = c.shape(roast, radial(460, 548, 220, 150, [[0, '#f6b450'], [0.45, '#d77f26'], [0.8, '#a74f12'], [1, '#6f2a06']]), 8);
-  c.fill(ellipse(500, 505, 150, 40), solid('#5a1f04', 0.55), { clip: skin, blur: 18 });
-  for (const s of [-1, 1]) {
-    // tucked wings
-    c.stroke(smooth([[500 + s * 148, 548], [500 + s * 112, 586], [500 + s * 130, 620], [500 + s * 90, 636]], false),
-      (t) => 3 + 6 * Math.sin(t * Math.PI), solid('#6a2606', 0.85));
-  }
+  // held crosswise: the round breast end pokes out one side, both legs out the other
+  const roast = smooth([[500, 486], [602, 492], [686, 516], [742, 562], [736, 620], [682, 660], [590, 672], [500, 668],
+    [416, 662], [356, 636], [334, 584], [356, 526], [420, 494]]);
+  const skin = c.shape(roast, radial(520, 552, 250, 150, [[0, '#ee9430'], [0.4, '#c25b14'], [0.75, '#8c3208'], [1, '#541803']]), 8);
+  c.fill(ellipse(500, 505, 160, 40), solid('#451402', 0.6), { clip: skin, blur: 18 });
+  // tucked wing on the breast end
+  const wing = smooth([[622, 560], [684, 548], [722, 584], [700, 628], [700, 628], [690, 604], [650, 618], [618, 596]]);
+  c.shape(wing, radial(660, 566, 80, 70, [[0, '#d9761e'], [1, '#70260a']]), 5, '#3f1202');
+  c.fill(ellipse(664, 562, 30, 8, 0.15), solid('#ffd9a0', 0.8), { blur: 4 });
   // glaze
-  c.fill(ellipse(426, 574, 44, 15, -0.45), solid('#fff0c4', 0.85), { clip: skin, blur: 6 });
-  c.fill(ellipse(590, 604, 30, 9, 0.5), solid('#fff0c4', 0.6), { clip: skin, blur: 5 });
-  c.stroke(smooth([[380, 614], [440, 648], [520, 656]], false), (t) => 8 * Math.sin(t * Math.PI), solid('#ffd489', 0.8), { clip: skin });
-  for (const [x, y, r] of [[470, 604, 4], [528, 624, 5], [556, 576, 3.5], [446, 634, 3], [604, 570, 3], [400, 592, 3.5], [500, 582, 2.5]]) {
-    c.fill(ellipse(x, y, r, r), solid('#7b2f07', 0.7));
+  c.fill(ellipse(436, 584, 52, 15, -0.35), solid('#ffe9bc', 0.9), { clip: skin, blur: 6 });
+  c.fill(ellipse(716, 570, 12, 28, -0.5), solid('#ffe9bc', 0.75), { clip: skin, blur: 4 });
+  c.stroke(smooth([[410, 634], [500, 652], [600, 652], [668, 638]], false), (t) => 10 * Math.sin(t * Math.PI), solid('#ffc06a', 0.85), { clip: skin });
+  for (const [x, y, r] of [[470, 606, 4], [524, 626, 5], [560, 578, 3.5], [446, 634, 3], [604, 634, 3.5], [500, 586, 2.5], [578, 606, 3]]) {
+    c.fill(ellipse(x, y, r, r), solid('#4a1402', 0.75));
   }
   // cranberry splat on the evidence
-  c.fill(smooth([[556, 640], [580, 612], [612, 616], [628, 600], [634, 626], [610, 642], [612, 668], [598, 672], [592, 648]]), '#b30f2b', { clip: skin });
+  c.fill(smooth([[556, 648], [580, 618], [612, 622], [628, 606], [634, 632], [610, 648], [612, 676], [598, 680], [592, 654]]), '#c50f30', { clip: skin });
+
+  drumstick(c, [384, 548], 3.72);
+  drumstick(c, [378, 622], 3.08);
 }
 
 export function drawMuzzle(c: Canvas): void {
-  // chin cradling the roast from below
-  const chin = c.shape(smooth([[436, 648], [500, 634], [564, 648], [548, 678], [500, 690], [452, 678]]), CREAM, 7);
-  c.fill(ellipse(500, 646, 70, 16), solid('#8a5a34', 0.5), { clip: chin, blur: 8 });
+  // lower jaw clamped under the roast
+  const chin = c.shape(smooth([[424, 660], [500, 650], [576, 660], [556, 688], [500, 698], [444, 688]]), CREAM, 7);
+  c.fill(ellipse(500, 648, 78, 14), solid('#8a5a34', 0.45), { clip: chin, blur: 8 });
+  c.stroke(smooth([[478, 678], [500, 684], [522, 678]], false), 5, solid(INK, 0.7));
 
-  // two fat upper lips clamped over the top of the turkey
+  // two fat upper lips clamped over the top of the turkey, one little tooth sunk in on each side
+  for (const x of [424, 576]) {
+    c.shape(smooth([[x - 9, 534], [x + 9, 534], [x + 9, 534], [x + 3, 558], [x - 3, 558], [x - 9, 534], [x - 9, 534]]), '#ffffff', 3.5);
+  }
   const lip: Pt[] = [[500, 432], [444, 420], [382, 438], [338, 484], [346, 530], [390, 548], [444, 535], [488, 512], [502, 492]];
   for (const points of [lip, mirror(lip)]) {
     c.fill(smooth(points.map(([x, y]): Pt => [x, y + 12])), solid('#3a1402', 0.45), { blur: 9 });

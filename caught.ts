@@ -6,7 +6,7 @@ const SKIN = '#f2bd93';
 
 export function drawPointingArm(c: Canvas): void {
   // drawn along its own axis: u runs from the wrist to the fingertip, v > 0 is the thumb side
-  const angle = 2.55, ox = 946, oy = 306;
+  const angle = 2.55, ox = 964, oy = 292;
   const at = (u: number, v: number): Pt => [ox + u * Math.cos(angle) - v * Math.sin(angle), oy + u * Math.sin(angle) + v * Math.cos(angle)];
   const curve = (points: [number, number][]) => smooth(points.map(([u, v]) => at(u, v)));
   const skin = linear(...at(40, 60), ...at(40, -60), [[0, '#ffd3ab'], [1, '#e39c74']]);
