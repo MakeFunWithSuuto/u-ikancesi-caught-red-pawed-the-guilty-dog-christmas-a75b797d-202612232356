@@ -50,7 +50,8 @@ export function drawTree(c: Canvas): void {
     cx + (x - cx) * Math.cos(tilt) - (y - cy) * Math.sin(tilt),
     cy + (x - cx) * Math.sin(tilt) + (y - cy) * Math.cos(tilt),
   ]);
-  const tiers: [number, number, number][] = [[560, 740, 176], [440, 620, 148], [328, 492, 118], [224, 372, 88]];
+  // stops below the accusing hand, which needs plain wall behind it
+  const tiers: [number, number, number][] = [[596, 752, 176], [500, 660, 140], [416, 556, 100]];
   for (const [top, bottom, half] of tiers) {
     const points: Pt[] = [[cx, top], [cx, top], [cx + half * 0.55, bottom - 46], [cx + half, bottom], [cx + half, bottom]];
     for (let i = 1; i < 6; i++) {
@@ -60,13 +61,13 @@ export function drawTree(c: Canvas): void {
     points.push([cx - half * 0.55, bottom - 46]);
     c.shape(smooth(turn(points)), linear(cx - half, top, cx + half, bottom, [[0, '#3f9a55'], [1, '#14502f']]), 6);
   }
-  const baubles: Pt[] = [[880, 480], [964, 560], [856, 588], [934, 664], [842, 690], [968, 448], [908, 354], [996, 690]];
+  const baubles: Pt[] = [[890, 520], [964, 580], [856, 610], [934, 672], [842, 700], [938, 486], [996, 700]];
   baubles.forEach(([x, y], i) => {
     const [[px, py]] = turn([[x, y]]);
     bulb(c, px, py, 11, BULBS[i % BULBS.length]);
   });
   // the star has slipped and hangs off the tip
-  const [[sx, sy]] = turn([[944, 236]]);
+  const [[sx, sy]] = turn([[944, 430]]);
   const star: Pt[] = [];
   for (let i = 0; i < 10; i++) {
     const a = 0.7 + (i * Math.PI) / 5, r = i % 2 ? 17 : 40;

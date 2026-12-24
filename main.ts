@@ -17,6 +17,7 @@ drawLights(c);
 
 drawBody(c);
 drawTable(c);
+drawPaws(c); // before the roast, so the forearms come out from behind it
 drawHead(c);
 drawEars(c);
 drawFace(c);
@@ -31,7 +32,6 @@ drawSprouts(c);
 drawGravyBoat(c);
 drawBrokenPlate(c);
 drawDebris(c);
-drawPaws(c);
 
 drawPointingArm(c);
 drawBubble(c);

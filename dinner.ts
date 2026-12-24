@@ -1,5 +1,5 @@
 // The wreck of Christmas dinner. Everything is gone or spilled, except the sprouts.
-import { Path, Canvas, smooth, poly, ellipse, solid, linear, radial, type Pt } from './raster.ts';
+import { Canvas, smooth, poly, ellipse, solid, linear, radial, type Pt } from './raster.ts';
 
 const INK = '#35180f';
 const SAUCE = '#a80c28';
@@ -28,13 +28,14 @@ export function drawPlatter(c: Canvas): void {
   c.fill(ellipse(504, 902, 214, 70), solid('#3a2410', 0.4), { blur: 16 });
   c.shape(ellipse(500, 886, 212, 70), linear(290, 830, 710, 950, [[0, '#ffffff'], [0.35, '#b9c4cf'], [0.6, '#e9eef3'], [1, '#7d8a98']]), 7);
   const dish = c.shape(ellipse(500, 888, 164, 48), linear(0, 842, 0, 936, [[0, '#8e9ba8'], [1, '#e3e9ef']]), 4, '#5d6873');
-  // grease where the bird sat, smeared as it was dragged off towards the dog
+  // the grease and crumbs left where the bird sat
   c.fill(smooth([[378, 884], [430, 866], [486, 880], [548, 858], [616, 874], [636, 900], [590, 920], [520, 910], [470, 926], [408, 914]]),
-    solid('#9a5410', 0.6), { clip: dish, blur: 2 });
-  for (const [x, width] of [[436, 14], [476, 22], [520, 12]]) {
-    c.stroke(smooth([[x + 34, 906], [x + 8, 878], [x, 836]], false), (t) => width * (1 - 0.6 * t), solid('#8a4a0c', 0.7), { blur: 1.5 });
-  }
+    solid('#a86018', 0.55), { clip: dish, blur: 2 });
+  c.fill(ellipse(432, 892, 34, 13, -0.2), solid('#7c3a08', 0.45), { clip: dish, blur: 4 });
   for (const [x, y, r] of [[360, 892, 6], [640, 912, 6], [486, 930, 4], [638, 872, 5]]) c.fill(ellipse(x, y, r * 1.6, r), solid('#9a5410', 0.7), { clip: dish });
+  for (const [x, y, r] of [[410, 878, 9], [452, 904, 7], [478, 874, 5], [590, 910, 8], [402, 912, 5]]) {
+    c.shape(smooth([[x - r, y], [x - r * 0.3, y - r * 0.8], [x + r, y - r * 0.2], [x + r * 0.4, y + r * 0.7]]), '#c97a22', 3, '#5a2c08');
+  }
 
   // the lonely sprig of rosemary
   c.stroke(smooth([[506, 906], [550, 884], [596, 876]], false), 5, '#245c2a');

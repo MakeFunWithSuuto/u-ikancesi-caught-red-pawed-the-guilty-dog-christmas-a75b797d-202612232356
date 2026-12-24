@@ -1,5 +1,5 @@
 // The moment of being caught: a pointing finger on one side, a muffled denial on the other.
-import { Path, Canvas, smooth, poly, ellipse, solid, linear, type Pt } from './raster.ts';
+import { Canvas, smooth, poly, ellipse, solid, linear, type Pt } from './raster.ts';
 
 const INK = '#35180f';
 const SKIN = '#f2bd93';
@@ -66,13 +66,17 @@ function lettering(c: Canvas, text: string, cx: number, top: number, size: numbe
 }
 
 export function drawBubble(c: Canvas): void {
-  const balloon = ellipse(190, 138, 176, 112);
-  const tail = poly([[244, 224], [318, 284], [300, 206]]);
-  c.fill(new Path().add(ellipse(196, 148, 176, 112)), solid('#08201c', 0.4), { blur: 14 });
-  c.stroke(balloon, 16, INK, { closed: true });
-  c.stroke(tail, 16, INK, { closed: true });
+  // a wobbly edge is the comic-strip sign for a voice that is muffled by something
+  const balloon = poly(Array.from({ length: 280 }, (_, i): Pt => {
+    const a = (i / 280) * Math.PI * 2, wobble = 1 + 0.03 * Math.sin(a * 14);
+    return [180 + Math.cos(a) * 156 * wobble, 128 + Math.sin(a) * 100 * wobble];
+  }));
+  const tail = poly([[222, 204], [306, 270], [284, 188]]);
+  c.fill(ellipse(186, 138, 160, 104), solid('#08201c', 0.4), { blur: 14 });
+  c.stroke(balloon, 15, INK, { closed: true });
+  c.stroke(tail, 15, INK, { closed: true });
   c.fill(balloon, '#ffffff');
   c.fill(tail, '#ffffff');
-  lettering(c, 'WHAF', 190, 74, 52, 12);
-  lettering(c, 'TURKEY?', 190, 154, 46, 11);
+  lettering(c, 'WHAF', 180, 70, 46, 11);
+  lettering(c, 'TURKEY?', 180, 142, 41, 10);
 }
