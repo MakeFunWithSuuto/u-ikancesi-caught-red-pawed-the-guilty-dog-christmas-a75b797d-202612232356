@@ -10,7 +10,7 @@ A dog wearing the Christmas turkey as a hat, a drumstick in its mouth and picked
 
 ## How the picture was made
 
-FLUX.2 [klein] 4B (Apache-2.0), run locally, painted the scene, then edited it in two more passes: one to wreck the table further, one to fix a front paw. The speech bubble and its lettering were drawn over it with Pillow. The prompts, seeds and bubble layout are in `tools/entry.json`. The picture was picked from about 200 renders by blind head-to-head comparisons against the judge's published brief.
+FLUX.2 [klein] 4B (Apache-2.0), run locally, painted the scene, then edited it in three more passes: wreck the table further, fix a front paw, and make the hat read as a roast turkey. The colours were lifted a little afterwards. The speech bubble and its lettering were drawn over it with Pillow. The prompts, seeds and bubble layout are in `tools/entry.json`. The picture was picked from about 200 renders by blind head-to-head comparisons against the judge's published brief.
 
 ## Run it
 

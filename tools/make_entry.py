@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 import torch
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SCALE = 4
@@ -83,7 +83,11 @@ def main():
     ap.add_argument("--font", default="/mnt/c/Windows/Fonts/comicbd.ttf")
     a = ap.parse_args()
     spec = json.loads((ROOT / "tools/entry.json").read_text())
-    image = add_bubble(paint(a.model, spec), spec["bubble"], a.font)
+    image = paint(a.model, spec)
+    # Each edit pass dulls the colours a little, so lift them back before lettering.
+    image = ImageEnhance.Brightness(image).enhance(spec["enhance"]["brightness"])
+    image = ImageEnhance.Color(image).enhance(spec["enhance"]["color"])
+    image = add_bubble(image, spec["bubble"], a.font)
     out = ROOT / "assets/entry.jpg"
     out.parent.mkdir(exist_ok=True)
     image.save(out, "JPEG", quality=95, subsampling=0, optimize=True)

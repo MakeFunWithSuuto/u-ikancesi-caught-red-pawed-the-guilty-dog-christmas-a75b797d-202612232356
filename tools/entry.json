@@ -13,7 +13,12 @@
     {
       "seed": 4,
       "prompt": "Keep everything exactly the same: the dog, turkey hat, drumstick in mouth, expression, screaming woman, doorway, plates and spilled food. Only fix the dog's left front leg: the dog has two normal furry front paws resting on the table, a matching pair, and the loose turkey bone lies separately flat on the table in front."
+    },
+    {
+      "seed": 3,
+      "prompt": "Keep the dog, drumstick in mouth, expression, paws, woman, table and bones exactly the same. Replace only the turkey on the dog's head with a whole classic golden-brown crispy roast turkey, clearly a roast bird, with both drumsticks sticking straight up, each tipped with a white ruffled paper frill."
     }
   ],
+  "enhance": {"brightness": 1.10, "color": 1.15},
   "bubble": {"text": "I'M\nVEGAN.", "box": [24, 60, 360, 260], "tip": [370, 380], "size": 64}
 }
