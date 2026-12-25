@@ -1,0 +1,7 @@
+{
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), 4-bit NF4, 4 steps, guidance 1.0",
+  "size": 1024,
+  "seed": 2,
+  "prompt": "A hilarious high-end 3D animated comedy film still. A golden retriever wears a whole roast turkey on its head like a helmet AND has a second big turkey drumstick sticking out of its mouth, gravy smeared all over its muzzle, sliding its eyes sideways with a fake innocent look. Sitting at the wrecked Christmas table, empty silver platter, tipped gravy boat, gravy paw prints. In the doorway a mother in a Christmas sweater screams with her hands on her cheeks. Warm light, Christmas tree, sharp focus, dog very large in the center, empty wall on the upper left.",
+  "bubble": {"text": "WHAT\nTURKEY?", "box": [24, 60, 360, 260], "tip": [370, 380], "size": 64}
+}

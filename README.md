@@ -4,11 +4,13 @@
 [![rank](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/MakeFunWithSuuto/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d-202612232356/rank.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
 [![reward](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/MakeFunWithSuuto/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d-202612232356/reward.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
 
-A beagle with the whole Christmas turkey in its mouth, asking which turkey you mean.
+A dog wearing the Christmas turkey as a hat, with a drumstick still in its mouth, asking which turkey you mean.
 
-The picture is painted from code. `main.ts` draws it with its own small rasterizer and writes a 1024×1024 PNG. It uses no image files, fonts or packages.
+![The entry: a guilty golden retriever wearing the roast turkey, "What turkey?"](assets/entry.jpg)
 
-![The entry: a guilty beagle holding a roast turkey in its mouth](screenshots/entry.png)
+## How the picture was made
+
+The scene was painted by FLUX.2 [klein] 4B (Apache-2.0), run locally. The speech bubble and its lettering were drawn over it with Pillow. The prompt, seed and bubble layout are in `tools/entry.json`. The picture was picked from about 200 renders by blind head-to-head comparisons against the judge's published brief.
 
 ## Run it
 
@@ -18,19 +20,22 @@ Node 22.18 or later, nothing to install:
 node main.ts entry.png
 ```
 
-Without an argument it writes `/output/entry.png`.
+Without an argument it writes `/output/entry.png`. The bytes are a JPEG, which the gate accepts.
+
+To paint it again (6 GB CUDA GPU, `torch`, `diffusers`, `transformers`, `bitsandbytes`, `pillow`):
+
+```sh
+python tools/make_entry.py <FLUX.2-klein-4B directory>
+```
 
 ## Files
 
-| File | What it draws or does |
+| File | What it does |
 | --- | --- |
-| `main.ts` | Paints the layers back to front and writes the PNG |
-| `dog.ts` | The beagle, the turkey in its mouth, its red paws |
-| `dinner.ts` | The wrecked table and the untouched sprouts |
-| `caught.ts` | The pointing finger and the speech bubble |
-| `room.ts` | Wall, window, tree and fairy lights |
-| `raster.ts` | Paths, gradients, blur, clipping and anti-aliasing |
-| `png.ts` | PNG encoding |
+| `main.ts` | Writes `assets/entry.jpg` to the output path |
+| `assets/entry.jpg` | The picture |
+| `tools/entry.json` | Model, seed, prompt and bubble layout |
+| `tools/make_entry.py` | Paints the picture from that spec |
 
 ---
 
