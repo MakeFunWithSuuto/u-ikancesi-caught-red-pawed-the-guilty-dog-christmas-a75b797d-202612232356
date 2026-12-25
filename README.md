@@ -4,13 +4,13 @@
 [![rank](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/MakeFunWithSuuto/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d-202612232356/rank.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
 [![reward](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/MakeFunWithSuuto/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d-202612232356/reward.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
 
-A dog still wearing the Christmas turkey as a hat, gravy on its chin, explaining that it found it like this.
+A dog wearing the Christmas turkey as a hat, a drumstick in its mouth and picked bones on the table, announcing that it is vegan.
 
-![The entry: a golden retriever wearing the roast turkey, "I found it like this."](assets/entry.jpg)
+![The entry: a golden retriever wearing the roast turkey, saying "I'm vegan."](assets/entry.jpg)
 
 ## How the picture was made
 
-FLUX.2 [klein] 4B (Apache-2.0), run locally, painted the scene and then repainted only the dog's face in a second pass. The speech bubble and its lettering were drawn over it with Pillow. The prompts, seeds and bubble layout are in `tools/entry.json`. The picture was picked from about 200 renders by blind head-to-head comparisons against the judge's published brief.
+FLUX.2 [klein] 4B (Apache-2.0), run locally, painted the scene, then edited it in two more passes: one to wreck the table further, one to fix a front paw. The speech bubble and its lettering were drawn over it with Pillow. The prompts, seeds and bubble layout are in `tools/entry.json`. The picture was picked from about 200 renders by blind head-to-head comparisons against the judge's published brief.
 
 ## Run it
 

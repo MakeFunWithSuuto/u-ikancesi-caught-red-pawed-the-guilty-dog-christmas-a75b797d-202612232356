@@ -1,6 +1,8 @@
-// Writes the picture where the grader looks: /output/entry.png.
+// Writes the picture where the grader looks, or to the path given as the first argument.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-// JPEG bytes under a .png name: the gate takes either, and a PNG of this render would pass the 1 MiB cap.
+// The gate takes a whole PNG or JPEG under the name entry.png. This one is a JPEG,
+// because a PNG of a render this detailed would be over the 1 MiB cap.
 const picture = readFileSync(new URL('./assets/entry.jpg', import.meta.url));
-writeFileSync(process.argv[2] ?? '/output/entry.png', picture);
+const target = process.argv[2] ?? '/output/entry.png';
+writeFileSync(target, picture);
