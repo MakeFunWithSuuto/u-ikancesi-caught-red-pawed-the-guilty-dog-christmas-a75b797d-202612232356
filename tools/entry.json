@@ -1,7 +1,15 @@
 {
   "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), 4-bit NF4, 4 steps, guidance 1.0",
   "size": 1024,
-  "seed": 2,
-  "prompt": "A hilarious high-end 3D animated comedy film still. A golden retriever wears a whole roast turkey on its head like a helmet AND has a second big turkey drumstick sticking out of its mouth, gravy smeared all over its muzzle, sliding its eyes sideways with a fake innocent look. Sitting at the wrecked Christmas table, empty silver platter, tipped gravy boat, gravy paw prints. In the doorway a mother in a Christmas sweater screams with her hands on her cheeks. Warm light, Christmas tree, sharp focus, dog very large in the center, empty wall on the upper left.",
-  "bubble": {"text": "WHAT\nTURKEY?", "box": [24, 60, 360, 260], "tip": [370, 380], "size": 64}
+  "passes": [
+    {
+      "seed": 1,
+      "prompt": "A hilarious high-end 3D animated comedy film still. A golden retriever has an entire golden-brown roast turkey stuck over its head like a giant helmet, drumsticks pointing up, the dog's face peeking out of the hollow of the bird with huge worried innocent eyes glancing sideways. The dog sits bolt upright on a Christmas dinner chair, front paws neatly together like a very good boy. The table is wrecked: empty silver platter, overturned gravy boat, spilled cranberry sauce, gravy paw prints on the white tablecloth. In the doorway behind, a mother in a Christmas sweater has just walked in with her mouth wide open. Warm cinematic light, Christmas tree, sharp focus, vivid colors, large clear central subject."
+    },
+    {
+      "seed": 1,
+      "prompt": "Keep this scene and composition exactly the same. Change only the dog's eyes and face: the dog glances sharply sideways and upward with an exaggerated fake-innocent look, lips puckered as if whistling a little tune. Add a smear of gravy around its mouth."
+    }
+  ],
+  "bubble": {"text": "I FOUND IT\nLIKE THIS.", "box": [12, 184, 356, 364], "tip": [395, 500], "size": 47}
 }

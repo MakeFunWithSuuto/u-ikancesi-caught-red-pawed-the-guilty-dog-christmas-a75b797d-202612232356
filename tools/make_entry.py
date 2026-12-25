@@ -19,7 +19,10 @@ INK = (34, 20, 14)
 
 
 def paint(model, spec):
-    """Encode the prompt first and drop the text encoder, so both halves fit in 6 GB."""
+    """Run the passes in order; each pass after the first edits the picture of the one before.
+
+    The prompts are encoded first and the text encoder dropped, so both halves fit in 6 GB.
+    """
     from diffusers import BitsAndBytesConfig, Flux2KleinPipeline, Flux2Transformer2DModel
     from transformers import BitsAndBytesConfig as TextQuant, Qwen2TokenizerFast, Qwen3ForCausalLM
 
@@ -28,9 +31,9 @@ def paint(model, spec):
                                                device_map="cuda", dtype=torch.bfloat16)
     tokenizer = Qwen2TokenizerFast.from_pretrained(model / "tokenizer")
     with torch.no_grad():
-        embeds = Flux2KleinPipeline._get_qwen3_prompt_embeds(
-            text_encoder=encoder, tokenizer=tokenizer, prompt=spec["prompt"], device="cuda",
-            max_sequence_length=512, hidden_states_layers=(9, 18, 27))
+        embeds = [Flux2KleinPipeline._get_qwen3_prompt_embeds(
+            text_encoder=encoder, tokenizer=tokenizer, prompt=p["prompt"], device="cuda",
+            max_sequence_length=512, hidden_states_layers=(9, 18, 27)) for p in spec["passes"]]
     del encoder
     gc.collect()
     torch.cuda.empty_cache()
@@ -42,8 +45,13 @@ def paint(model, spec):
                                               tokenizer=None, torch_dtype=torch.bfloat16)
     pipe.vae.to("cuda")
     pipe.vae.enable_tiling()
-    return pipe(prompt_embeds=embeds, height=spec["size"], width=spec["size"], num_inference_steps=4,
-                guidance_scale=1.0, generator=torch.Generator("cpu").manual_seed(spec["seed"])).images[0]
+    image = None
+    for embed, step in zip(embeds, spec["passes"]):
+        reference = {} if image is None else {"image": [image]}
+        image = pipe(prompt_embeds=embed, height=spec["size"], width=spec["size"], num_inference_steps=4,
+                     guidance_scale=1.0, generator=torch.Generator("cpu").manual_seed(step["seed"]),
+                     **reference).images[0]
+    return image
 
 
 def add_bubble(image, bubble, font_path):
